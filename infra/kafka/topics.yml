@@ -1,0 +1,23 @@
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: fast-submissions
+  labels:
+    app: grader
+spec:
+  partitions: 10
+  replicas: 1
+  config:
+    retention.ms: 86400000
+---
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  name: slow-submissions
+  labels:
+    app: grader
+spec:
+  partitions: 5
+  replicas: 1
+  config:
+    retention.ms: 172800000

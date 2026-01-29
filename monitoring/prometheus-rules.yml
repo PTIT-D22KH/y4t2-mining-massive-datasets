@@ -1,0 +1,29 @@
+groups:
+- name: grader.rules
+  rules:
+  - alert: FastQueueDepthHigh
+    expr: sum(kafka_topic_partition_current_offset{topic="fast-submissions"}) - sum(kafka_consumer_group_current_offset{topic="fast-submissions"}) > 200
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Fast submissions backlog high"
+      description: "Fast submissions backlog >200 for 5m. Scale up fast pool."
+
+  - alert: PoolUtilizationHigh
+    expr: avg_over_time(prewarm_pool_utilization[2m]) > 0.9
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Pool utilization >90%"
+      description: "Consider scaling the runner pool."
+
+  - alert: ColdStartRateHigh
+    expr: increase(cold_start_count[5m]) / increase(job_count[5m]) > 0.05
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Cold start rate high"
+      description: "More than 5% cold starts in last 5 minutes; check snapshot health."

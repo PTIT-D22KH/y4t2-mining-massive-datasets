@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:kafka:9092}
+
+grader:
+  submissions:
+    dir: submissions
+  topic:
+    fast: fast-submissions
+    slow: slow-submissions
